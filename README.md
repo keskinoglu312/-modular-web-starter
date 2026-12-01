@@ -1,6 +1,6 @@
 # 🎨 Modular Web Starter Kit (CSS-First Storefront + Payment Ready)
 
-[![Starter Kit Verification](https://github.com/keskinoglu312/modular-web-starter-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/keskinoglu312/modular-web-starter-kit/actions/workflows/ci.yml)
+[![Starter Kit Verification](https://github.com/keskinoglu312/-modular-web-starter/actions/workflows/ci.yml/badge.svg)](https://github.com/keskinoglu312/-modular-web-starter/actions/workflows/ci.yml)
 ![Zero Dependencies](https://img.shields.io/badge/Backend-Zero%20Dependencies%20Node.js-green)
 ![CSS Variables](https://img.shields.io/badge/Styling-CSS--First%20Tokens-203653)
 ![Payments](https://img.shields.io/badge/Payments-Demo%20%7C%20Stripe%20%7C%20iyzico-3f72af)
@@ -52,8 +52,8 @@ modular-web-starter-kit/
 ## 🚀 Quick Start
 
 ```bash
-git clone https://github.com/keskinoglu312/modular-web-starter-kit.git
-cd modular-web-starter-kit
+git clone https://github.com/keskinoglu312/-modular-web-starter.git
+cd -modular-web-starter
 
 # Optional: configure Stripe or iyzico keys
 cp .env.example .env
