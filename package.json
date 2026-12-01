@@ -1,0 +1,20 @@
+{
+  "name": "modular-web-starter-kit",
+  "version": "1.0.0",
+  "description": "Ready-to-use modular e-commerce & service website starter kit. Restyle the entire site by editing a single CSS file, with plug-and-play payment integration (Demo, Stripe, iyzico).",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "check": "node --check server/index.js && node --check server/payments/paymentService.js && node --check public/js/app.js && node --check public/config/site.config.js"
+  },
+  "keywords": [
+    "website-template",
+    "css-theming",
+    "ecommerce-starter",
+    "payment-integration",
+    "stripe",
+    "iyzico"
+  ],
+  "author": "Muhammet Ali KESKİNOĞLU",
+  "license": "MIT"
+}

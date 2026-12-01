@@ -1,0 +1,50 @@
+/**
+ * ============================================================================
+ *  THEME CONFIGURATION FILE (SADECE BU DOSYAYI DEĞİŞTİREREK TEMAYI YENİLEYİN)
+ * ============================================================================
+ *  Bu dosyadaki CSS değişkenlerini düzenleyerek HTML veya JS koduna dokunmadan
+ *  tüm sitenin renklerini, fontlarını, köşe yuvarlaklığını ve gölgelerini
+ *  anında değiştirebilirsiniz.
+ */
+
+:root {
+  /* ── 1. Marka & Vurgu Renkleri ── */
+  --color-primary:        #203653;
+  --color-primary-hover:  #16263d;
+  --color-accent:         #3f72af;
+  --color-accent-soft:    #e9edf2;
+
+  /* ── 2. Arka Plan & Yüzeyler ── */
+  --color-bg:             #f8fafc;
+  --color-surface:        #ffffff;
+  --color-surface-alt:    #eef2f6;
+  --color-border:         #dbe2ef;
+
+  /* ── 3. Tipografi Renkleri ── */
+  --color-text:           #112d4e;
+  --color-text-muted:     #536477;
+  --color-text-on-primary:#ffffff;
+
+  /* ── 4. Durum Renkleri ── */
+  --color-success:        #15803d;
+  --color-danger:         #b91c1c;
+
+  /* ── 5. Font Ayarları ── */
+  --font-sans:            'Aptos', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-display:         'Aptos', 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+  /* ── 6. Şekil, Köşe Yuvarlaklığı & Boşluklar ── */
+  --radius-sm:            8px;
+  --radius-md:            12px;
+  --radius-lg:            18px;
+  --radius-pill:          999px;
+
+  /* ── 7. Gölgeler ── */
+  --shadow-sm:            0 2px 6px rgba(17, 45, 78, 0.06);
+  --shadow-md:            0 10px 24px rgba(17, 45, 78, 0.10);
+  --shadow-lg:            0 20px 44px rgba(17, 45, 78, 0.16);
+
+  /* ── 8. Hero & Kart Görünümü ── */
+  --hero-gradient:        linear-gradient(135deg, #203653 0%, #3f72af 100%);
+  --card-border-width:    1px;
+}

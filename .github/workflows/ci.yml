@@ -1,0 +1,34 @@
+name: Starter Kit Verification
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Syntax check all JS files
+        run: npm run check
+
+      - name: Verify server & checkout API endpoint
+        run: |
+          node server/index.js &
+          SERVER_PID=$!
+          sleep 2
+          curl -sf http://localhost:3000/api/health
+          curl -sf -X POST http://localhost:3000/api/checkout \
+            -H "Content-Type: application/json" \
+            -d '{"provider":"demo","currency":"TRY","customer":{"name":"Test","email":"test@example.com"},"totals":{"total":490}}'
+          kill $SERVER_PID

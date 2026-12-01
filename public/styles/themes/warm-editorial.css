@@ -1,0 +1,36 @@
+/**
+ * Preset Theme: Warm Editorial (Drop-in replacement for theme.css)
+ */
+:root {
+  --color-primary:        #9a3412;
+  --color-primary-hover:  #7c2d12;
+  --color-accent:         #d97706;
+  --color-accent-soft:    #fef3c7;
+
+  --color-bg:             #faf7f2;
+  --color-surface:        #ffffff;
+  --color-surface-alt:    #f3ece1;
+  --color-border:         #e5d9c5;
+
+  --color-text:           #292524;
+  --color-text-muted:     #78716c;
+  --color-text-on-primary:#ffffff;
+
+  --color-success:        #15803d;
+  --color-danger:         #b91c1c;
+
+  --font-sans:            'Georgia', 'Times New Roman', serif;
+  --font-display:         'Georgia', 'Times New Roman', serif;
+
+  --radius-sm:            4px;
+  --radius-md:            6px;
+  --radius-lg:            10px;
+  --radius-pill:          6px;
+
+  --shadow-sm:            0 2px 4px rgba(41, 37, 36, 0.06);
+  --shadow-md:            0 8px 20px rgba(41, 37, 36, 0.10);
+  --shadow-lg:            0 16px 36px rgba(41, 37, 36, 0.14);
+
+  --hero-gradient:        linear-gradient(135deg, #431407 0%, #9a3412 65%, #d97706 100%);
+  --card-border-width:    1px;
+}

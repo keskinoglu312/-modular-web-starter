@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaKit — CSS-First Modular Storefront & Payment Starter</title>
+  <link rel="stylesheet" href="styles/theme.css" id="activeThemeCss" />
+  <link rel="stylesheet" href="styles/base.css" />
+</head>
+<body>
+  <!-- Live CSS Theme Preview Bar -->
+  <div class="theme-bar">
+    <div class="container theme-bar-inner">
+      <span>🎨 <strong>Canlı CSS Tema Değiştirici</strong> (Yalnızca tek CSS dosyası değişir):</span>
+      <div class="theme-switcher">
+        <button class="theme-btn active" data-theme="styles/theme.css">Corporate Navy</button>
+        <button class="theme-btn" data-theme="styles/themes/midnight-neon.css">Midnight Neon</button>
+        <button class="theme-btn" data-theme="styles/themes/warm-editorial.css">Warm Editorial</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand" id="brandName">NovaKit Store</a>
+      <nav class="nav-links">
+        <a href="#catalog">Ürünler</a>
+        <a href="#customize">Özelleştirme</a>
+        <button type="button" class="cart-trigger" id="openCartBtn">
+          🛒 Sepet <span class="cart-badge" id="cartCount">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-inner">
+        <span class="hero-badge" id="heroBadge"></span>
+        <h1 id="heroTitle"></h1>
+        <p id="heroSubtitle"></p>
+        <div class="hero-actions">
+          <a href="#catalog" class="btn btn-light">Kataloğu İncele</a>
+          <a href="#customize" class="btn btn-outline-light">Nasıl Özelleştirilir?</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Catalog -->
+  <section id="catalog" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2>Hazır Paket & Modüller</h2>
+          <p><code>public/config/site.config.js</code> üzerinden ürünleri dilediğiniz gibi düzenleyin.</p>
+        </div>
+        <div class="filter-controls">
+          <input type="search" id="searchInput" class="search-input" placeholder="Modül ara..." aria-label="Ürün ara" />
+          <div id="categoryFilters" class="filter-controls"></div>
+        </div>
+      </div>
+      <div id="productGrid" class="product-grid"></div>
+    </div>
+  </section>
+
+  <!-- Customization Guide -->
+  <section id="customize" class="section" style="background: var(--color-surface-alt); border-top: 1px solid var(--color-border);">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2>3 Adımda Kendi Siteni Yayına Al</h2>
+          <p>HTML veya JavaScript bilmeden yalnızca stil ve ayar dosyalarını düzenleyin.</p>
+        </div>
+      </div>
+      <div class="steps-grid">
+        <article class="step-card">
+          <span class="step-num">Adım 1</span>
+          <h3>CSS Temasını Düzenle</h3>
+          <p><code>public/styles/theme.css</code> içindeki renk, font ve gölge değişkenlerini değiştirerek markana özel tasarım oluştur.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-num">Adım 2</span>
+          <h3>İçeriği Ayarla</h3>
+          <p><code>public/config/site.config.js</code> dosyasından marka adını, para birimini, kuponları ve ürünleri güncelle.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-num">Adım 3</span>
+          <h3>Ödemeyi Bağla</h3>
+          <p><code>.env</code> dosyasında <code>PAYMENT_PROVIDER</code> değerini <code>stripe</code> veya <code>iyzico</code> yapıp API anahtarını gir.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cart Drawer -->
+  <div class="drawer-backdrop" id="cartDrawer">
+    <aside class="drawer" aria-label="Alışveriş Sepeti">
+      <div class="drawer-head">
+        <h3>Sepetiniz</h3>
+        <button type="button" class="icon-close" id="closeCartBtn" aria-label="Sepeti kapat">×</button>
+      </div>
+      <div class="drawer-body" id="cartItems"></div>
+      <div class="drawer-foot">
+        <div class="promo-row">
+          <input type="text" id="promoInput" placeholder="Kupon kodu (ör: INDIRIM10)" />
+          <button type="button" class="btn btn-outline" id="applyPromoBtn">Uygula</button>
+        </div>
+        <div class="totals">
+          <div class="totals-row"><span>Ara Toplam</span><strong id="subtotalText">₺0</strong></div>
+          <div class="totals-row"><span>İndirim</span><strong id="discountText">-₺0</strong></div>
+          <div class="totals-row grand"><span>Toplam</span><strong id="totalText">₺0</strong></div>
+        </div>
+        <button type="button" class="btn btn-primary full" id="openCheckoutBtn">Ödemeye Geç</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="modal-backdrop" id="checkoutModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="checkoutHeading">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3 id="checkoutHeading">Güvenli Ödeme</h3>
+        <button type="button" class="icon-close" id="closeCheckoutBtn" aria-label="Ödemeyi kapat">×</button>
+      </div>
+      <div id="checkoutContent">
+        <form id="checkoutForm" class="form-grid">
+          <div class="payment-notice" id="providerNotice">
+            Ödeme Modu: <strong id="providerLabel">DEMO (Sandbox)</strong>
+          </div>
+          <div class="field">
+            <label for="customerName">Ad Soyad</label>
+            <input id="customerName" type="text" required placeholder="Muhammet Ali Keskinoğlu" />
+          </div>
+          <div class="field">
+            <label for="customerEmail">E-posta</label>
+            <input id="customerEmail" type="email" required placeholder="ornek@mail.com" />
+          </div>
+          <div class="field">
+            <label for="paymentProviderSelect">Ödeme Altyapısı</label>
+            <select id="paymentProviderSelect">
+              <option value="demo">Demo / Sandbox (Anında Test)</option>
+              <option value="stripe">Stripe Checkout API</option>
+              <option value="iyzico">iyzico Ödeme API</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cardNumber">Kart Numarası (Test: 4242 4242 4242 4242)</label>
+            <input id="cardNumber" type="text" maxlength="19" required placeholder="4242 4242 4242 4242" />
+          </div>
+          <div class="form-row-2">
+            <div class="field">
+              <label for="cardExpiry">SKT (AA/YY)</label>
+              <input id="cardExpiry" type="text" maxlength="5" required placeholder="12/28" />
+            </div>
+            <div class="field">
+              <label for="cardCvc">CVC</label>
+              <input id="cardCvc" type="text" maxlength="4" required placeholder="123" />
+            </div>
+          </div>
+          <div class="form-error" id="checkoutError"></div>
+          <button type="submit" class="btn btn-primary full" id="payNowBtn">Ödemeyi Tamamla</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> Modular Web Starter Kit — Muhammet Ali KESKİNOĞLU</span>
+      <span>MIT License · Open Source Starter</span>
+    </div>
+  </footer>
+
+  <script src="config/site.config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
